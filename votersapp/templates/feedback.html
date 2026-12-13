@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vote Feedback</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #43cea2, #185a9d);
+      color: #fff;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    header {
+      padding: 20px 30px;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+      color: #f0f8ff;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .container {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .feedback-box {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 30px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    .feedback-box h2 {
+      margin-bottom: 20px;
+    }
+
+    .btn-group button {
+      padding: 12px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      background: #ffffff30;
+      color: #fff;
+      transition: 0.3s;
+    }
+
+    .btn-group button:hover {
+      background: #ffffff50;
+    }
+
+    .stars {
+      margin-top: 25px;
+    }
+
+    .stars img {
+      width: 40px;
+      margin: 5px;
+      cursor: pointer;
+      opacity: 0.5;
+      transition: opacity 0.3s;
+    }
+
+    .stars img.active {
+      opacity: 1;
+    }
+
+    .reason-input {
+      margin-top: 20px;
+      display: none;
+    }
+
+    .reason-input input {
+      padding: 10px;
+      width: 80%;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      font-size: 14px;
+    }
+  </style>
+
+  <script>
+    function rateStar(index) {
+      const stars = document.querySelectorAll('.stars img');
+      stars.forEach((star, i) => {
+        if (i < index) {
+          star.classList.add('active');
+        } else {
+          star.classList.remove('active');
+        }
+      });
+    }
+
+    function showReason(show) {
+      const reasonBox = document.getElementById("reasonBox");
+      reasonBox.style.display = show ? "block" : "none";
+    }
+  </script>
+</head>
+
+<body>
+
+  <header>
+    <h1>VOTEHUB</h1>
+  </header>
+
+  <div class="container">
+    <div class="feedback-box">
+      <h2>Did you cast your vote?</h2>
+      <div class="btn-group">
+        <button onclick="showReason(false)">Yes</button>
+        <button onclick="showReason(true)">No</button>
+      </div>
+      <div class="reason-input" id="reasonBox">
+        <input type="text" placeholder="Your reason here...">
+      </div>
+
+      <div class="stars">
+        <h2>How Would You Rate Us?</h2>
+        <img src="https://cdn-icons-png.flaticon.com/128/1828/1828884.png" onclick="rateStar(1)" alt="star">
+        <img src="https://cdn-icons-png.flaticon.com/128/1828/1828884.png" onclick="rateStar(2)" alt="star">
+        <img src="https://cdn-icons-png.flaticon.com/128/1828/1828884.png" onclick="rateStar(3)" alt="star">
+        <img src="https://cdn-icons-png.flaticon.com/128/1828/1828884.png" onclick="rateStar(4)" alt="star">
+        <img src="https://cdn-icons-png.flaticon.com/128/1828/1828884.png" onclick="rateStar(5)" alt="star">
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,151 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #74ABE2 0%, #5563DE 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    h1 {
+      color: #f0f8ff;
+      font-size: 2rem;
+      margin-bottom: 200px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    .container {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      width: 90%;
+      max-width: 900px;
+    }
+    .glass-box {
+      flex: 1 1 300px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      transition: transform 0.3s ease;
+    }
+    .glass-box:hover {
+      transform: translateY(-5px);
+    }
+    .glass-box h2 {
+      font-size: 1.5rem;
+      color: #fff;
+      text-align: center;
+      margin-bottom: 15px;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+    .map-box iframe {
+      width: 100%;
+      height: 100px;
+      border: 0;
+      border-radius: 12px;
+    }
+    
+
+    .contact-details p {
+      font-size: 1.1rem;
+      color: #fff;
+      margin: 15px 0;
+      text-align: center;
+    }
+    .contact-details a {
+      color: #e0f7ff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .contact-details a:hover {
+      text-decoration: underline;
+    }
+     header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+          
+           
+            width: 1258px;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-section h1 {
+            color: #fff;
+            margin-left: 15px;
+            font-size: 28px;
+        }
+
+
+        nav a {
+            margin-left: 30px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #00c3ff;
+        }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo-section">
+        <div class="icon">
+            <img src="{% static 'votersapp/videos/button.png'%}" width="45px">
+        </div>
+
+        <h1>VoteHub</h1>
+    </div>
+
+    <nav>
+        
+        <a href="{% url 'register' %}">sign in</a>
+        <a href="{% url 'overview' %}">overview</a>
+        <a href="{% url 'candetail' %}">candidate detail</a>
+        <a href="#">Home</a>
+    </nav>
+</header>
+  <h1>VOTEHUB</h1>
+
+<div class="container">
+    <div class="glass-box map-box">
+      <h2>Our Location</h2>
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18...Kazhakkoottam,Kerala!...">
+      </iframe>
+    </div>
+
+    <div class="glass-box contact-details">
+      <h2>Contact Us</h2>
+      <p><i class="fa fa-envelope"></i> Email: <a href="mailto:votehub@example.com">votehub@example.com</a></p>
+    </div>
+
+    <div class="glass-box about">
+        <h2><a href="{% url 'about' %}" style="text-decoration: none;color:white;">about</a></h2>
+        
+         
+    </div>
+  </div>
+
+</body>
+</html>

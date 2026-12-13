@@ -1,0 +1,256 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      background: linear-gradient(135deg, #5658b1 0%, #33547e 100%);
+      font-family: Arial, sans-serif;
+    }
+
+    .cards-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+      justify-items: center;
+    }
+
+    /* Flip Card Container */
+    .flip-card {
+      background: transparent;
+      width: 280px;
+      height: 550px;   /* increased from 450px */
+      perspective: 1000px;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.8s;
+      transform-style: preserve-3d;
+    }
+
+    .flip-card:hover .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    /* FRONT */
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      overflow: hidden;
+    }
+
+    .flip-card-front {
+      background: rgba(255, 255, 255, 0.15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(10px);
+    }
+
+    .flip-card-front img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .candidate-box {
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      color: #fff;
+      font-weight: bold;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+      margin: 15px auto;
+      width: 85%;
+    }
+
+    .candidate-box img {
+      width: 55px;
+      height: 55px;
+      background: #fff;
+      border-radius: 50%;
+      padding: 6px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.4);
+    }
+
+    /* BACK */
+    .flip-card-back {
+      background: rgba(255, 255, 255, 0.15);
+      transform: rotateY(180deg);
+      color: #fff;
+      padding: 20px;
+      text-align: left;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .flip-card-back h2 {
+      margin: 0 0 10px;
+      font-size: 1.3rem;
+    }
+
+    .flip-card-back p {
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      padding-top: 16px;
+    }
+
+    .social-icons a {
+      color: #eee;
+      font-size: 1.3rem;
+      transition: color 0.3s, transform 0.3s;
+    }
+
+    .social-icons a:hover {
+      color: #00bcd4;
+      transform: translateY(-3px);
+    }
+  </style>
+</head>
+<body>
+  <div class="cards-container">
+
+    <!-- Card 1 -->
+    <div class="flip-card">
+      <div class="flip-card-inner">
+
+        <!-- Front -->
+        <div class="flip-card-front">
+          <img src="https://imgv3.fotor.com/images/gallery/generate-a-realistic-ai-avatar-of-a-formal-man-in-fotor.jpg" alt="Candidate">
+          <div class="candidate-box">
+            <img src="{% static 'votersapp/videos/book.png' %}" alt="Symbol">
+            <span>DEVAN KAPOOR</span>
+          </div>
+        </div>
+
+        <!-- Back -->
+        <div class="flip-card-back">
+          <h2>DEVAN KAPOOR</h2>
+          <p>Devan Kapoor is a dynamic, approachable, and dedicated candidate running for the position of 
+            Vice President in this year’s student elections. Representing the Unity Students Alliance (USA), Riya 
+            brings fresh ideas and a student-first attitude to the table. Known for her leadership in cultural clubs
+            and social welfare initiatives, she envisions a campus where every student feels valued and empowered.
+          </p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT608QZdv-BOXMi0qSv281SOtdgKkUYLYx8lQ&s" alt="Candidate">
+          <div class="candidate-box">
+            <img src="{% static 'votersapp/videos/idea.png' %}" alt="Symbol">
+            <span>JOHNATHAN REYES</span>
+          </div>
+        </div>
+        <div class="flip-card-back">
+          <h2>JOHNATHAN REYES</h2>
+          <p>Johnathan Reyes is a dedicated community advocate and candidate for City Council, with over 
+            8 years of leadership across education and local development. He holds a master’s degree in Public 
+            Administration and has served on the Parks, where he championed equitable access 
+            to public spaces. His platform focuses on expanding community programs and ensuring transparent governance. 
+          </p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="https://cdn.prod.website-files.com/5fd2ba952bcd68835f2c8254/65a5cda57342841099880f7d_male-headshot-ai.webp" alt="Candidate">
+          <div class="candidate-box">
+            <img src="{% static 'votersapp/videos/tree.png' %}" alt="Symbol">
+            <span>DEVANSH RAO</span>
+          </div>
+        </div>
+        <div class="flip-card-back">
+          <h2>DEVANSH RAO</h2>
+          <p>Devansh Rao is a bold, innovative candidate standing for the post of General Secretary under 
+            the banner of Campus Progress League (CPL). A known face in college debates and tech events, Devansh is
+            passionate about bridging gaps between administration and students. His mission is to amplify student
+            voices, improve academic resources, and promote a culture of collaboration and opportunity on campus.
+          </p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFp-vPR7STk23CKkLmFJSzZ0J7-2a4n_xlww&s" alt="Candidate">
+          <div class="candidate-box">
+            <img src="{% static 'votersapp/videos/telephone.png' %}" alt="Symbol">
+            <span>ARJUN MEHRA</span>
+          </div>
+        </div>
+        <div class="flip-card-back">
+          <h2>ARJUN MEHRA</h2>
+          <p>Arjun Mehra is an energetic and visionary leader contesting for the Student Council 
+            President post under the banner of People’s Progressive Front (PPF). With a passion for student welfare 
+            and a track record of organizing successful campus events, Arjun aims to foster a more inclusive, 
+            vibrant, and accessible college environment. His key priorities include academic support, cultural
+            engagement, and enhanced student facilities.
+          </p>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
